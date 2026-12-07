@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #05060a;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* Prevent iOS auto-zoom on input focus */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #05060a; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #0ea5e9);
+  border-radius: 8px;
+  border: 2px solid #05060a;
+}
+
+/* Film-grain / noise overlay */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/[0.1] bg-graphite-2/80 backdrop-blur-2xl;
+  }
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(226, 232, 240, 0.22);
+    color: transparent;
+  }
+  .section-eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-primary-light;
+  }
+  .section-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 2.25rem;
+    height: 1px;
+    margin-right: 0.85rem;
+    vertical-align: middle;
+    background: linear-gradient(90deg, #a78bfa, rgba(167, 139, 250, 0));
+  }
+}
+
+h2 {
+  text-wrap: balance;
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-text {
+  background-size: 220% 220%;
+  animation: gradient-pan 7s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
